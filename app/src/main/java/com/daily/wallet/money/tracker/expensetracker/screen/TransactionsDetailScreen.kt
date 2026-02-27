@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
@@ -112,6 +113,7 @@ fun TransactionsDetailScreen(navController: NavController) {
                     .padding(top = 60.dp)
                     .fillMaxWidth()
                     .padding(top = 4.dp, start = 16.dp, end = 16.dp, bottom = 16.dp)
+                    .systemBarsPadding()
                     .constrainAs(list) {
                         top.linkTo(nameRow.bottom)
                         start.linkTo(parent.start)

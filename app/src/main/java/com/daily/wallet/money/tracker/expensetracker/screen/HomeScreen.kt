@@ -115,7 +115,7 @@ fun HomeScreen(navController: NavController) {
             val income = viewModel.getTotalIncome(state.value)
             val balance = viewModel.getBalance(state.value)
 
-            BalanceCard(modifier = Modifier.constrainAs(card) {
+            BalanceCard(modifier = Modifier.systemBarsPadding().constrainAs(card) {
                 top.linkTo(nameRow.bottom)
                 start.linkTo(parent.start)
                 end.linkTo(parent.end)
@@ -123,7 +123,7 @@ fun HomeScreen(navController: NavController) {
 
             TransactionsList(
                 modifier = Modifier
-                    .padding(bottom = 8.dp)
+                    .padding(bottom = 8.dp).systemBarsPadding()
                     .constrainAs(list) {
                         top.linkTo(card.bottom)
                         start.linkTo(parent.start)

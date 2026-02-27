@@ -1,6 +1,7 @@
 package com.daily.wallet.money.tracker.expensetracker.screen
 
 import android.content.Context
+import android.graphics.Paint
 import android.os.Build
 import android.widget.Toast
 import androidx.compose.foundation.Image
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -52,6 +54,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
@@ -88,7 +91,7 @@ fun AddExpenseScreen(navController: NavController) {
 
 
     Surface(modifier = Modifier.fillMaxSize()) {
-        ConstraintLayout(modifier = Modifier.fillMaxSize()) {
+        ConstraintLayout(modifier = Modifier.fillMaxSize().systemBarsPadding()) {
             val (nameRow, list, card, topBar) = createRefs()
             Box(
                 modifier = Modifier
@@ -154,6 +157,7 @@ fun AddExpenseScreen(navController: NavController) {
                     top.linkTo(nameRow.bottom)
                     start.linkTo(parent.start)
                     end.linkTo(parent.end)
+                    bottom.linkTo(parent.bottom)
                 },
                 onAddExpense = { expenseData ->
                     coroutineScope.launch {
@@ -388,7 +392,7 @@ fun CardAdd(
                     .fillMaxWidth()
                     .padding(top = 20.dp)
             ) {
-                ExpenseText(text = "Add", color = Color.White, fontSize = 14.sp, modifier = Modifier.height(30.dp))
+                ExpenseText(text = "Add", color = Color.White, fontSize = 14.sp, modifier = Modifier.align(Alignment.CenterVertically), textAlign = TextAlign.Center)
             }
         }
 
